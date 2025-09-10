@@ -345,7 +345,7 @@ export default function StudentManagement() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">Father's Name</label>
+                    <label className="block text-sm font-medium text-gray-700">Father s Name</label>
                     <input
                       type="text"
                       name="fatherName"

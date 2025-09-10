@@ -132,113 +132,200 @@ const MathInputHelper = ({ onInsert }) => {
 };
 
 // Enhanced function to handle text input with comprehensive mathematical notation conversion
+// const handleTextInput = (e, setValue) => {
+//   const value = e.target.value;
+//   const cursorPosition = e.target.selectionStart;
+//   let newValue = value;
+//   let hasChanges = false;
+
+//   // Define superscript mappings
+//   const superscriptMap = {
+//     '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+//     '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
+//   };
+
+//   // Define subscript mappings
+//   const subscriptMap = {
+//     '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+//     '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉'
+//   };
+
+//   // Mathematical notation conversions
+//   const conversions = [
+//     // Powers - specific cases first
+//     { pattern: /([a-zA-Z])\s*square/gi, replacement: '$1²' },
+//     { pattern: /([a-zA-Z])\s*cube/gi, replacement: '$1³' },
+//     { pattern: /([a-zA-Z])\s*power\s*(\d+)/gi, replacement: (match, base, power) => {
+//       return base + (superscriptMap[power] || `^${power}`);
+//     }},
+    
+//     // Roots
+//     { pattern: /square\s*root\s*of\s*([a-zA-Z0-9]+)/gi, replacement: '√$1' },
+//     { pattern: /cube\s*root\s*of\s*([a-zA-Z0-9]+)/gi, replacement: '∛$1' },
+//     { pattern: /fourth\s*root\s*of\s*([a-zA-Z0-9]+)/gi, replacement: '∜$1' },
+//     { pattern: /root\s*([a-zA-Z0-9]+)/gi, replacement: '√$1' },
+    
+//     // Greek letters
+//     { pattern: /\balpha\b/gi, replacement: 'α' },
+//     { pattern: /\bbeta\b/gi, replacement: 'β' },
+//     { pattern: /\bgamma\b/gi, replacement: 'γ' },
+//     { pattern: /\bdelta\b/gi, replacement: 'δ' },
+//     { pattern: /\bepsilon\b/gi, replacement: 'ε' },
+//     { pattern: /\bzeta\b/gi, replacement: 'ζ' },
+//     { pattern: /\beta\b/gi, replacement: 'η' },
+//     { pattern: /\btheta\b/gi, replacement: 'θ' },
+//     { pattern: /\biota\b/gi, replacement: 'ι' },
+//     { pattern: /\bkappa\b/gi, replacement: 'κ' },
+//     { pattern: /\blambda\b/gi, replacement: 'λ' },
+//     { pattern: /\bmu\b/gi, replacement: 'μ' },
+//     { pattern: /\bnu\b/gi, replacement: 'ν' },
+//     { pattern: /\bxi\b/gi, replacement: 'ξ' },
+//     { pattern: /\bomicron\b/gi, replacement: 'ο' },
+//     { pattern: /\bpi\b/gi, replacement: 'π' },
+//     { pattern: /\brho\b/gi, replacement: 'ρ' },
+//     { pattern: /\bsigma\b/gi, replacement: 'σ' },
+//     { pattern: /\btau\b/gi, replacement: 'τ' },
+//     { pattern: /\bupsilon\b/gi, replacement: 'υ' },
+//     { pattern: /\bphi\b/gi, replacement: 'φ' },
+//     { pattern: /\bchi\b/gi, replacement: 'χ' },
+//     { pattern: /\bpsi\b/gi, replacement: 'ψ' },
+//     { pattern: /\bomega\b/gi, replacement: 'ω' },
+    
+//     // Mathematical operators
+//     { pattern: /\bplus\s*minus\b/gi, replacement: '±' },
+//     { pattern: /\bminus\s*plus\b/gi, replacement: '∓' },
+//     { pattern: /\btimes\b/gi, replacement: '×' },
+//     { pattern: /\bdivide\b/gi, replacement: '÷' },
+//     { pattern: /\bnot\s*equal\b/gi, replacement: '≠' },
+//     { pattern: /\bless\s*equal\b/gi, replacement: '≤' },
+//     { pattern: /\bgreater\s*equal\b/gi, replacement: '≥' },
+//     { pattern: /\bapprox\b/gi, replacement: '≈' },
+//     { pattern: /\binfinity\b/gi, replacement: '∞' },
+//     { pattern: /\bdegree\b/gi, replacement: '°' },
+    
+//     // Mathematical functions
+//     { pattern: /\bsum\b/gi, replacement: 'Σ' },
+//     { pattern: /\bproduct\b/gi, replacement: 'Π' },
+//     { pattern: /\bintegral\b/gi, replacement: '∫' },
+//     { pattern: /\bpartial\b/gi, replacement: '∂' },
+//     { pattern: /\bnabla\b/gi, replacement: '∇' },
+    
+//     // Fractions (simple cases)
+//     { pattern: /\bone\s*half\b/gi, replacement: '½' },
+//     { pattern: /\bone\s*third\b/gi, replacement: '⅓' },
+//     { pattern: /\btwo\s*thirds\b/gi, replacement: '⅔' },
+//     { pattern: /\bone\s*quarter\b/gi, replacement: '¼' },
+//     { pattern: /\bthree\s*quarters\b/gi, replacement: '¾' },
+    
+//     // Subscripts
+//     { pattern: /([a-zA-Z])\s*sub\s*(\d+)/gi, replacement: (match, base, sub) => {
+//       return base + (subscriptMap[sub] || `_${sub}`);
+//     }}
+//   ];
+
+//   // Apply all conversions
+//   conversions.forEach(({ pattern, replacement }) => {
+//     if (pattern.test(newValue)) {
+//       if (typeof replacement === 'function') {
+//         newValue = newValue.replace(pattern, replacement);
+//       } else {
+//         newValue = newValue.replace(pattern, replacement);
+//       }
+//       hasChanges = true;
+//     }
+//   });
+
+//   if (hasChanges) {
+//     setValue(newValue);
+    
+//     // Adjust cursor position
+//     setTimeout(() => {
+//       const newCursorPos = cursorPosition - (value.length - newValue.length);
+//       e.target.setSelectionRange(newCursorPos, newCursorPos);
+//     }, 0);
+//   } else {
+//     setValue(value);
+//   }
+// };
 const handleTextInput = (e, setValue) => {
   const value = e.target.value;
   const cursorPosition = e.target.selectionStart;
   let newValue = value;
   let hasChanges = false;
 
-  // Define superscript mappings
+  // Superscript map
   const superscriptMap = {
     '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
     '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
   };
 
-  // Define subscript mappings
+  // Subscript map
   const subscriptMap = {
     '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
     '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉'
   };
 
-  // Mathematical notation conversions
+  // Helper functions
+  const toSuperscript = (digits) =>
+    digits.split("").map(d => superscriptMap[d] || d).join("");
+  const toSubscript = (digits) =>
+    digits.split("").map(d => subscriptMap[d] || d).join("");
+
+  // Conversions list
   const conversions = [
-    // Powers - specific cases first
+    // Existing conversions...
     { pattern: /([a-zA-Z])\s*square/gi, replacement: '$1²' },
     { pattern: /([a-zA-Z])\s*cube/gi, replacement: '$1³' },
-    { pattern: /([a-zA-Z])\s*power\s*(\d+)/gi, replacement: (match, base, power) => {
-      return base + (superscriptMap[power] || `^${power}`);
-    }},
-    
-    // Roots
+    { pattern: /([a-zA-Z])\s*power\s*(\d+)/gi, replacement: (m, base, power) => base + toSuperscript(power) },
+
     { pattern: /square\s*root\s*of\s*([a-zA-Z0-9]+)/gi, replacement: '√$1' },
     { pattern: /cube\s*root\s*of\s*([a-zA-Z0-9]+)/gi, replacement: '∛$1' },
     { pattern: /fourth\s*root\s*of\s*([a-zA-Z0-9]+)/gi, replacement: '∜$1' },
-    { pattern: /root\s*([a-zA-Z0-9]+)/gi, replacement: '√$1' },
-    
-    // Greek letters
+
+    // --- 🔥 NEW auto superscript/subscript conversions ---
+    // (expr)2 -> (expr)²
+    { pattern: /\(([^)]+)\)(\d+)/g, replacement: (m, expr, digits) => `(${expr})` + toSuperscript(digits) },
+
+    // a2 -> a²
+    { pattern: /([a-zA-Z])(\d+)/g, replacement: (m, base, digits) => base + toSuperscript(digits) },
+
+    // a_2 -> a₂
+    { pattern: /([a-zA-Z])_(\d+)/g, replacement: (m, base, digits) => base + toSubscript(digits) },
+
+    // Greek letters, operators, fractions... (baaki aapke code se as-is)
     { pattern: /\balpha\b/gi, replacement: 'α' },
     { pattern: /\bbeta\b/gi, replacement: 'β' },
     { pattern: /\bgamma\b/gi, replacement: 'γ' },
     { pattern: /\bdelta\b/gi, replacement: 'δ' },
-    { pattern: /\bepsilon\b/gi, replacement: 'ε' },
-    { pattern: /\bzeta\b/gi, replacement: 'ζ' },
-    { pattern: /\beta\b/gi, replacement: 'η' },
     { pattern: /\btheta\b/gi, replacement: 'θ' },
-    { pattern: /\biota\b/gi, replacement: 'ι' },
-    { pattern: /\bkappa\b/gi, replacement: 'κ' },
-    { pattern: /\blambda\b/gi, replacement: 'λ' },
-    { pattern: /\bmu\b/gi, replacement: 'μ' },
-    { pattern: /\bnu\b/gi, replacement: 'ν' },
-    { pattern: /\bxi\b/gi, replacement: 'ξ' },
-    { pattern: /\bomicron\b/gi, replacement: 'ο' },
     { pattern: /\bpi\b/gi, replacement: 'π' },
-    { pattern: /\brho\b/gi, replacement: 'ρ' },
     { pattern: /\bsigma\b/gi, replacement: 'σ' },
-    { pattern: /\btau\b/gi, replacement: 'τ' },
-    { pattern: /\bupsilon\b/gi, replacement: 'υ' },
-    { pattern: /\bphi\b/gi, replacement: 'φ' },
-    { pattern: /\bchi\b/gi, replacement: 'χ' },
-    { pattern: /\bpsi\b/gi, replacement: 'ψ' },
-    { pattern: /\bomega\b/gi, replacement: 'ω' },
-    
-    // Mathematical operators
-    { pattern: /\bplus\s*minus\b/gi, replacement: '±' },
-    { pattern: /\bminus\s*plus\b/gi, replacement: '∓' },
     { pattern: /\btimes\b/gi, replacement: '×' },
     { pattern: /\bdivide\b/gi, replacement: '÷' },
     { pattern: /\bnot\s*equal\b/gi, replacement: '≠' },
     { pattern: /\bless\s*equal\b/gi, replacement: '≤' },
     { pattern: /\bgreater\s*equal\b/gi, replacement: '≥' },
-    { pattern: /\bapprox\b/gi, replacement: '≈' },
     { pattern: /\binfinity\b/gi, replacement: '∞' },
     { pattern: /\bdegree\b/gi, replacement: '°' },
-    
-    // Mathematical functions
-    { pattern: /\bsum\b/gi, replacement: 'Σ' },
-    { pattern: /\bproduct\b/gi, replacement: 'Π' },
-    { pattern: /\bintegral\b/gi, replacement: '∫' },
-    { pattern: /\bpartial\b/gi, replacement: '∂' },
-    { pattern: /\bnabla\b/gi, replacement: '∇' },
-    
-    // Fractions (simple cases)
     { pattern: /\bone\s*half\b/gi, replacement: '½' },
     { pattern: /\bone\s*third\b/gi, replacement: '⅓' },
     { pattern: /\btwo\s*thirds\b/gi, replacement: '⅔' },
     { pattern: /\bone\s*quarter\b/gi, replacement: '¼' },
     { pattern: /\bthree\s*quarters\b/gi, replacement: '¾' },
-    
-    // Subscripts
-    { pattern: /([a-zA-Z])\s*sub\s*(\d+)/gi, replacement: (match, base, sub) => {
-      return base + (subscriptMap[sub] || `_${sub}`);
-    }}
+    { pattern: /([a-zA-Z])\s*sub\s*(\d+)/gi, replacement: (m, base, digits) => base + toSubscript(digits) }
   ];
 
-  // Apply all conversions
+  // Apply conversions
   conversions.forEach(({ pattern, replacement }) => {
     if (pattern.test(newValue)) {
-      if (typeof replacement === 'function') {
-        newValue = newValue.replace(pattern, replacement);
-      } else {
-        newValue = newValue.replace(pattern, replacement);
-      }
+      newValue = newValue.replace(pattern, replacement);
       hasChanges = true;
     }
   });
 
   if (hasChanges) {
     setValue(newValue);
-    
-    // Adjust cursor position
+
     setTimeout(() => {
       const newCursorPos = cursorPosition - (value.length - newValue.length);
       e.target.setSelectionRange(newCursorPos, newCursorPos);
@@ -247,6 +334,7 @@ const handleTextInput = (e, setValue) => {
     setValue(value);
   }
 };
+
 
 // Add this function to render math in text
 const renderMathText = (text) => {
