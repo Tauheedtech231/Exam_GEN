@@ -1,11 +1,5 @@
 // This is a server component wrapper
-import dynamic from 'next/dynamic';
-
-// Import the client component with dynamic import and disable SSR
-const ExamGeneratorClient = dynamic(
-  () => import('./ExamGeneratorClient'),
-  { ssr: false }
-);
+import ClientWrapper from './ClientWrapper';
 
 // Export metadata from server component
 export const metadata = {
@@ -13,7 +7,7 @@ export const metadata = {
   description: 'Generate exams with customized questions',
 };
 
-// Server component that renders the client component
+// Server component that renders the client component wrapper
 export default function ExamGeneratorPage() {
-  return <ExamGeneratorClient />;
+  return <ClientWrapper />;
 }
